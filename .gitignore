@@ -1,0 +1,9 @@
+target/
+.tools/
+.data/
+logs/
+.env
+.idea/
+*.iml
+.DS_Store
+artifacts/

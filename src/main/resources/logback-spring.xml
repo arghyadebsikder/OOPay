@@ -1,0 +1,9 @@
+<configuration>
+  <property name="PATTERN" value="%d{yyyy-MM-dd HH:mm:ss,Asia/Dhaka} %-5level [%X{requestId:-startup}] [%X{userId:-system}] %logger{32} - %msg%n"/>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>${PATTERN}</pattern></encoder></appender>
+  <appender name="APP" class="ch.qos.logback.core.rolling.RollingFileAppender"><file>logs/app.log</file><rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy"><fileNamePattern>logs/app.%d{yyyy-MM-dd}.log.gz</fileNamePattern><maxHistory>14</maxHistory></rollingPolicy><encoder><pattern>${PATTERN}</pattern></encoder></appender>
+  <appender name="TRANSACTIONS" class="ch.qos.logback.core.rolling.RollingFileAppender"><file>logs/transactions.log</file><rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy"><fileNamePattern>logs/transactions.%d{yyyy-MM-dd}.log.gz</fileNamePattern><maxHistory>14</maxHistory></rollingPolicy><encoder><pattern>${PATTERN}</pattern></encoder></appender>
+  <appender name="ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender"><file>logs/error.log</file><filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>ERROR</level></filter><rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy"><fileNamePattern>logs/error.%d{yyyy-MM-dd}.log.gz</fileNamePattern><maxHistory>14</maxHistory></rollingPolicy><encoder><pattern>${PATTERN}</pattern></encoder></appender>
+  <logger name="transactions" level="INFO" additivity="false"><appender-ref ref="TRANSACTIONS"/></logger>
+  <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="APP"/><appender-ref ref="ERROR"/></root>
+</configuration>
